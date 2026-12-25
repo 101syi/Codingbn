@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deadlock Heroes</title>
+
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <header>
+        <div id="header">            
+            <a href= "#search-bar">Search Hero</a>
+            <p class="header-title">Deadlock</p>
+            <a href= "hero.html?id=1">Hero Details</a>
+        </div>
+    </header>
+
+    <section id="search-error">
+        <form class="search-bar">
+            <input class="input-search" type="search" placeholder="Search a Hero">  
+            <button class="btn-search" type="submit">Search</button>
+            <button class="btn-clear" type="reset">Clear Search</button>
+        </form>
+        
+        <div class="error-bar">
+            <p class="search-error"></p>
+            <p class="hero-card"></p>
+        </div>        
+    </section>
+
+    <section id="hero-grid"></section>
+    
+    <footer>
+        <div id="footer">
+            <p>CodingBN | Masyitah Azamain</p>
+        </div>
+    </footer>
+
+    <script src="index.js"> </script>  
+</body>
+</html>

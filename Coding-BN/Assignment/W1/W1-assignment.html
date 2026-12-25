@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="stylesheet" href="W1-assignment.css">
+    
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="#about">About</a>
+            <a href="#project">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <div id="visit-card" class="card">
+        <h1>Visitor ID</h1>        
+    
+        <div class="content">
+            <div class="card-item item-2">
+                <h1 id="visitor-name"></h1>
+                <p class="visitor-position"></p>
+                <p class="visitor-game"></p>
+                <p class="project-name"></p>
+                <p class="skill-name"></p>              
+            </div>                
+        </div>
+
+    </div>
+
+    <div id="welcome-card" class="card">
+        <h1>Welcome Message</h1>        
+    
+        <div class="content">
+            <div class="card-item item-2">
+                <p id="greeting"></p>
+                <label>Email</label>
+                <input id="input-email" type="text" autocomplete="off"></input>
+                <label>Subject</label>
+                <input id="input-subject" type="text" autocomplete="off"></input>
+                <label>Your Message</label>
+                <textarea id="input-message" type="text" autocomplete="off"></textarea>
+                <button id="btn-message" type="button">Send Message</button>
+                <button id="btn-clear" type="button">Clear</button>
+                <button id="btn-highlight" type="button">Highlight Message</button>
+                <p class="display-message"></p>            
+            </div>                
+        </div>
+    </div>
+
+    <div id="progress-bar" class="card">
+        <h1>Progress Bar</h1>        
+    
+        <div class="content">
+            <div class="page-setting">
+                <button id="btn-dark" type="button">Dark Mode</button>
+                <button id="btn-large" type="button">Large Text</button>
+                <button id="btn-small" type="button">Small Text</button>
+            </div>            
+
+            <div class="card-item item-2">
+                <p class="progress-item"></p>
+                <label>Web Traffic</label>
+                <div class="traffic-grid">
+                    <p class="traffic-light"></p>  
+                    <input id="input-traffic" type="number" autocomplete="off" value="0"/>
+                </div>
+                     
+            </div>                
+        </div>
+
+    </div>
+    
+    <div id="name-card" class="card">
+        <h1>Coding.bn</h1>        
+    
+        <div class="content">
+            <div class="card-item item-1">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaLrGpTLjEbraaNHuf8j3C4StwQzRJmzcrvSP-GFibaQ&s=10" alt="giraffee doll">
+            </div>
+            <div class="card-item item-2">
+                <h1>Masyitah Azamain</h1>
+                <p>Aspiring Backend & Database Developer</p>
+                <p class="quote">"Upgrade yourself with the better tools"</p>
+                
+            </div>                
+        </div>
+
+    </div>
+    
+    <div class="card">
+        <section id="about">
+            <h2>About Me</h2>
+            <div class="content">
+                <p>I’m a systems thinker who enjoys building order out of chaos. 
+                    Whether I’m automating workflows, writing code, or cleaning up complex 
+                    financial and inventory records in Excel, my goal is to eliminate 
+                    repetitive work and prevent human error. Over the past five years, 
+                    I’ve helped teams across retail, education, and healthcare streamline 
+                    their operations and level up their spreadsheet skills. Outside of data 
+                    and tech, I manage social media and write about digital trends and 
+                    business forums.
+                </p>
+            </div>
+            
+        </section>
+
+        <section id="project">                 
+            <h2>Projects </h2>
+            <div class="content projects"> 
+                <button id="btn-catgeory" type="button"></button>              
+                <div class="project-item">
+                    <div class="gallery"></div>
+                </div> 
+            </div>                
+        </section>
+
+        <section id="skills"> 
+            <h2 class="q-skill"></h2>
+            <div class="content skill">
+                <div class="skill-item"></div>
+                <div class="skill-script"></div>
+                
+            </div>
+        </section>
+          
+    </div>     
+                   
+    <footer>    
+        <section id="contact" class="content">
+            <div>
+                <p>For more information, you can contact me at:</p>
+            </div>
+            
+            <div>
+                <a href="https://www.linkedin.com/in/masyitah-azamain-20b781261/">
+                    <img src="https://img.magnific.com/premium-vector/mail-icon-design_996135-41118.jpg?semt=ais_hybrid&w=740&q=80" alt="email">                  
+                </a>
+                <a href="https://www.linkedin.com/in/masyitah-azamain-20b781261/">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/LinkedIn_icon.svg/1280px-LinkedIn_icon.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail" alt="linkedin profile">                  
+                </a>
+                <a href="https://twindorp.wordpress.com/portfolio">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEKMg4SgGARJdAdNJ6al6snqD_fXWI9zSG2V_IIPIYNA&s=10" alt="wordpress portfolio">                  
+                </a>
+                <a href="https://instagram.com">
+                    <img src="https://img.magnific.com/premium-vector/instagram-vector-logo-icon-social-media-logotype_901408-392.jpg?semt=ais_hybrid&w=740&q=80" alt="instagram profile">                  
+                </a>
+            </div>              
+
+        </section>
+    
+       <div class="go-to">
+            <a href="#name-card">Back To Top</a>
+            <p>@MasyitahAzamain2026</p>
+            <a href="#name-card">Back To Top</a>
+        </div>
+    </footer> 
+
+    <script src="W1-script.js"></script>
+
+</body>
+
+</html>

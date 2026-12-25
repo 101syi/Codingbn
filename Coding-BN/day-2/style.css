@@ -1,0 +1,38 @@
+.links {
+  display: flex;
+  gap: 1rem; /*1 rem = 16px*/
+  flex-direction: row;
+  /*justify-content: right; /*move to center of page (horizontally)*/
+  justify-content: space-evenly;
+  /*justify-content: flex-end;*/
+  align-items: center; /*alignment of text top/center/bottom of box vertically*/
+  text-align: center;
+  min-height: 6rem;
+  flex-wrap: wrap;
+  /*border: 5px solid black;
+  background-color: #053b95;*/
+}
+
+a{
+    /*background-color: cyan;*/
+}
+
+.links a {
+    flex: 1 1 4rem; /*flex: grow shrink basis;*/
+    padding: 0.75rem 1rem;
+    background: #053b95;
+    color: white;
+    text-decoration: none;
+}
+
+.projects{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* use fr for dynamic box, px for fix width*/
+    /*grid-template-columns: 50px 1fr 150px;*/
+}
+
+.project-item{
+    padding: 1rem;
+    border: 1px solid coral;
+}
+

@@ -1,0 +1,45 @@
+:root{
+  --navy: #1f0068ff;
+  --bright-snow: #f7f6f7ff;
+  --berry-crush: #c03b66ff;
+  --atomic-tangerine: #fa743fff;
+  --amber-gold: #ffc11cff;
+  --pearl-aqua: #6ed4c6ff;
+}
+*{
+  background-color: var(--bright-snow);
+}
+body{
+  margin: 0;
+  padding: 0;
+}
+main{
+  margin: 5rem 0 0 0;
+}
+
+.title{
+  color: var(--amber-gold);
+  font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+}
+
+.card-template{
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  width: fit-content;
+  border: 2px solid black;
+  gap: 1rem;
+}
+
+@media (width:60px) {
+  Section{
+    display: grid;
+    grid-template-columns: repeat(1,1fr);
+  }
+}
+
+@media (width:200px) {
+  Section{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+  }
+}

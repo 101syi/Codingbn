@@ -1,0 +1,50 @@
+*{
+    box-sizing: border-box;
+}
+/* EDE0D4 | E6CCB2 | DDB892 | B08968 | 7F5539 | 9C6644 */
+#contact-form{
+    border: 1px solid #9C6644;
+    background-color: #EDE0D4;
+    width: 75%;
+    height: fit-content;
+    margin: 10px;
+    padding: 15px;
+    border-radius: 15px;
+
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+
+    row-gap: 5px;
+}
+.submit{
+    grid-column: span 2;
+}
+
+.highlight { color: #053b95; }
+
+#feedback { white-space: pre-line;}
+#hero-name { 
+    white-space: pre-line;
+
+    border: 1px solid #9C6644;
+    background-color: #EDE0D4;
+    width: 75%;
+    height: fit-content;
+    margin: 10px;
+    padding: 15px;
+    border-radius: 15px;    
+}
+
+
+body.dark{
+    background: #9C6644;
+
+    #contact-form{
+        background-color: #9C6644;
+        border-color: #EDE0D4;
+    }
+}
+
+body.textSize{
+    font-size: 140%;
+}

@@ -1,0 +1,72 @@
+*{
+
+}
+
+p{
+    color: gray;
+}
+
+.highlight{
+    color: blue;
+}
+
+#introduction{
+    color: green;
+}
+
+.bigger-text{
+    font-size: 30px;
+}
+
+.background.highlight{
+    background-color: cyan;
+}
+
+.background .highlight{
+    background-color: red;
+}
+
+/* id > class. class vs class, last line class win in css*/
+.text-blue{
+    color: blue;
+}
+
+a{
+    color: red;
+    display: inline;
+    visibility: show;
+}
+
+a:hover{
+    color: purple;
+    font-size: 25px;
+}
+
+.circle{
+    border-radius: 100px;
+    background: salmon;
+    height: 25px;
+    width: 25px;
+    border-width: 300px;
+    position: fixed;
+}
+
+.circle1{
+    background: black;
+    position: relative;
+}
+
+#one{
+    background-color: chartreuse;
+    height: 500px;
+}
+
+#two{
+    background-color: blue;
+    height: 500px;
+}
+
+#three{
+    background-color: pink;
+    height: 500px;
+}

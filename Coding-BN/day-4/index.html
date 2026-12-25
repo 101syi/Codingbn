@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <h1 id="greeting">Welcome</h1>
+    <button id="hello" type="button">Say hello</button>
+    <label for="visitor">Your name</label>
+    <input id="visitor" type="text">
+    <div id="project-list" class="projects"></div>
+
+    <form id="contact-form">
+        <button class="theme" type="button">Dark Mode</button>
+        <button class="textSize" type="button">Large Text</button>
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="off" required>
+        <label for="subject">Subject</label>
+        <input id="subject" autocomplete="off" required></input>
+        <label for="message">Message</label>
+        <textarea id="message" autocomplete="off" required></textarea>
+        <button class="submit" type="submit">Preview message</button>
+    </form>
+    <p id="feedback-count"></p>
+    <p id="feedback"></p>
+
+    <button class="btn-pick" type="button">Pick a Hero</button>
+    <div id="hero-name"></div>
+
+    <script src="scripts.js"> </script>     
+</body>
+</html>

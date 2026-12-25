@@ -1,0 +1,49 @@
+*{
+    box-sizing: border-box;
+    background-color: transparent;
+}
+body{
+    margin: 0;
+    padding: 0;
+}
+
+.header-main{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    align-items: center;
+
+    background-color: black;
+    color: white;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    height: 4.5rem;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+.header-title{
+    grid-column:  2;
+    margin: 0;
+
+    font-size: 1rem;
+    color: white;
+}
+.header-menu{
+    grid-column: 3;
+    display: flex;
+    gap: 1rem;
+
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+    /* border: 1px solid var(--bright-snow); */
+}
+
+.header-menu:hover button{
+    color: gray;
+}

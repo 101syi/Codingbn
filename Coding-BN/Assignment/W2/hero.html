@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="hero.css">
+</head>
+<body>
+    <header>
+        <div id="header">
+            <a href= "index.html">Search Hero</a>
+            <p class="header-title">Deadlock</p>
+            <a href= "hero.html?id=1">Hero Details</a>
+        </div>
+    </header>
+ 
+    <section id="back-homepage-section">
+        <a href="index.html" class="back-homepage"></a>
+        
+    </section>
+   
+    <section id="profile-card">
+        <div class="profile-top-card"></div>
+    
+        <section id="hero-profile-section">        
+            <div class="hero-card">
+                <p class="hero-profile display-hero"></p>
+            </div>
+
+            <div class="hero-profile-details">   
+                <p class="profile-header">Hero Name</p>
+                <p class="hero-name-profile"></p>
+                <p class="profile-header">Type</p>
+                <p class="hero-type"></p>
+                <p class="profile-header">Tags</p>
+                <p class="hero-tags"></p>
+                <p class="profile-header">Playstyle</p>
+                <p class="hero-desc-playstyle"></p>
+                
+                <div id="hero-note">
+                    <p class="profile-header">Notes</p>
+                    <div class="display">
+                        <textarea name="note" id="note-area" class="input-search" placeholder="Enter a Hero Note"></textarea>
+                        <button class="btn-save">Save</button>
+                    </div>                    
+                    <div class="display">
+                        <p class="note-display" id="note-area"></p>
+                        <button class="btn-delete">Delete</button>
+                    </div>
+                </div>                
+            </div>          
+        </section>
+    </section>
+    
+ 
+    <script src="hero.js"> </script>  
+</body>
+</html>

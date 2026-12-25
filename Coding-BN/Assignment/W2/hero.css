@@ -1,0 +1,118 @@
+*{
+    box-sizing: border-box;
+}
+body{
+    margin: 0;
+    padding: 0;
+    font-family: 'Times New Roman', Times, serif;
+} 
+
+.is-hidden{
+    display: none;
+}
+#back-homepage-section a{
+    color: var(--light);
+}
+#back-homepage-section{
+    margin: 4rem 2rem;
+}
+/*PROFILE CARD*/
+#profile-card{
+    display: grid;
+    grid-template-rows: 2;
+    border: 5px solid var(--dark);
+    border-radius: 15px;
+    background-color: var(--midDark);
+    align-items: center;
+    justify-content: center;
+    width: 90%;
+    margin: 1rem;
+}
+.profile-top-card{
+    display: flex;
+    flex-direction: row;
+    background-color: var(--dark);
+    height: 3.5rem;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--light);
+    font-size: 1.7rem;
+}
+.profile-top-card p{
+    margin: 10px;
+}
+
+#hero-profile-section{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-card{
+    zoom: 125%;
+    align-items: center;
+    justify-content: space-evenly;
+    margin: 1rem;
+}
+.hero-profile-details{
+    display: grid;
+    grid-template-columns: repeat(1,1fr);
+    color: var(--light);
+    white-space: pre-line;
+    font-size: 1rem;
+    margin: 0;
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+.profile-header{
+    font-size: 1.3rem;
+    border-bottom: 2px solid var(--light);
+    padding: ;
+    font-style: italic;
+    margin: 0;
+}
+.hero-type{
+    text-transform: capitalize;
+}
+.hero-tags{
+    display: flex;
+    gap: 10px;
+    font-size: 1rem;
+}
+.hero-tag-list{
+    width: fit-content;
+    border: 1px inset var(--light);
+}
+/*NOTES*/
+#hero-note button, .hero-tag-list{
+    background-color: var(--dark);
+    color: var(--light);
+    padding: 0.4rem;
+    border-radius: 5px;
+}
+#note-area{
+    width: 90%;
+    height: 3rem;
+    grid-column: span 2;
+    justify-content: center;
+    align-items: center;
+}
+.display{
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+}
+.btn-delete, .btn-save{
+    width: 85%;
+    height: 2rem;
+}
+
+@media (max-width: 60rem){
+    #hero-profile-section{
+        display: grid;
+        grid-template-columns: repeat(1,1fr);
+    } 
+}

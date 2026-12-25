@@ -1,0 +1,237 @@
+*{
+  box-sizing: border-box;
+}
+
+body{
+    background-color: #f4f8fb;
+    padding: 60px 0px 30px 0;
+    margin: 0;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    box-sizing: border-box;
+}
+
+.navbar, .go-to{
+    display: flex;
+    background-color: #1B4965;    
+    align-items: center;
+    justify-content: space-around;
+    height: 40px;
+    font-size: 20px;
+    position: fixed;
+    left: 0;
+    width: 100%;
+    gap: 1rem;
+}
+
+.navbar{
+    top: 0;
+    padding: 10px 0;
+}
+.navbar a, .go-to a{
+    text-decoration: none;
+    color: #CAE9FF;
+}
+.navbar a:hover, .go-to a:hover{
+    background-color: #CAE9FF;
+    color: #1B4965;
+}
+
+body.darkMode{
+    background: #1B4965;
+}
+
+/*CARD WELCOME*/
+#welcome-card.card-item{
+    display: grid;
+    grid-template-rows: repeat(2,1fr);
+}
+
+/*CARD PROGRESS*/
+.page-setting{
+    display: flex;
+    flex-direction: column;
+    border-radius: 25px;
+    gap: 5px;
+}
+
+.traffic-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+}
+
+.traffic-light{
+    grid-column: 1;
+    border: 1px solid black;
+    border-radius: 50%;
+    height: 20px;
+    width: 20px;
+    justify-self: right;
+    margin: 5px;
+}
+
+.traffic-red { background-color: red; }
+.traffic-yellow { background-color: yellow; }
+.traffic-green { background-color: green; }
+
+/*CARD PROFILE*/
+.card{
+    background-color: #1B4965;
+    border-radius: 25px;
+    /*border: 2px solid #1B4965;*/
+    width: min(70vw, 960px);
+    margin: 2rem auto;
+    padding-bottom: 35px;
+    overflow: auto;
+    text-align: justify;
+}
+.card h1{
+    text-align: center;
+    color: #CAE9FF;
+    padding: 0px;
+}
+.content{
+    display: flex;
+    flex-direction: row;
+    /*background-color: #5FA8D3;*/
+    background-color: #CAE9FF;
+    height: fit-content;
+    align-items: center;
+    padding: 15px;
+}
+.card-item{
+    /*border: 1px solid #CAE9FF;*/
+    width: 200px;
+    padding-left: 0 10px 0 0;   
+}
+.item-1{    
+    flex: 1 1 0;
+}
+.item-2{   
+    flex: 3 1 0;
+    text-align: center;
+}
+.item-2 h1{
+    color: #1B4965;
+}
+.card-item img{
+    max-height: 150px;
+    border-radius: 50%;
+}
+.quote{
+    font-style: italic;
+    text-transform: capitalize;
+}
+
+/*SECTION*/
+.card h2{
+    text-align: center;
+    color: #CAE9FF;
+    padding: 0px;
+    align-items: center;
+}
+
+/*PROJECT*/
+.projects{
+    display: flex;
+    flex-direction: column;
+}
+.projects a{
+    background-color: #1B4965;
+    text-decoration: none;
+    color: #CAE9FF;
+    width: 100px;
+    padding: 0.5rem;
+}
+.projects a:hover{
+    background-color: #CAE9FF;
+    color: #1B4965;
+    border: 1px solid #1B4965;
+}
+.project-item{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    margin: 10px 0 10px 0;
+}
+.gallery{
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 0.5rem;
+}
+.gallery img{
+    width: 100%;
+    aspect-ratio: 1/1;
+    border-radius: 5px;
+}
+.project-desc{
+    margin: 15px;
+}
+
+/*SKILLS*/
+.skill{
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    justify-content: center;
+    gap: 1rem;
+}
+
+.skill-item{
+    background-color: #CAE9FF;
+    max-width: auto;
+    border: 2px solid #1B4965;
+    padding: 10px;
+    text-align: center;
+}
+
+/*FOOTER SECTION*/
+#contact{
+    width: 100%;
+    left: 0;
+    right: 0;
+    border: 0;
+    border-radius: 0%;
+    margin-bottom: 0;
+
+    display: flex;
+    flex-direction: column;
+}
+#contact a img{
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/*GO TO BUTTON*/
+.go-to{
+    bottom: 0;
+    border-top: 1px solid #CAE9FF;
+    font-size: 1rem;
+    color: #CAE9FF;
+}
+
+@media (max-width: 60rem){
+
+    #name-card .content{
+        flex-direction: column;
+    }
+    #name-card .card-item{
+        width: 100%;
+        text-align: center;
+    }
+
+    .project-item{
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+    .gallery{
+        grid-template-columns: repeat(1,1fr);
+    }
+    .gallery img:nth-child(n + 2) {
+        display: none;
+    }
+
+   .skill{
+        grid-template-columns: repeat(2,1fr);
+    }    
+}

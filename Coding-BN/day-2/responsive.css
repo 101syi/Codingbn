@@ -1,0 +1,25 @@
+body{
+}
+
+.container{
+    background-color: black;
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    padding: 25px;
+    grid-gap: 10px;
+}
+
+.project-item{
+    border-radius: 25px;
+    border: 1px solid black;
+    background-color: greenyellow;
+    text-align: center;
+    padding: 8px;
+}
+
+@media (max-width: 60rem){
+    .container{
+        background-color: pink;
+        grid-template-columns: repeat(2,1fr);
+    }
+}
