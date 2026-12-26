@@ -70,22 +70,29 @@ export default function CardDisplay({id=1, pokemon, selected=false, onTeamToggle
 
     if(viewMode == "list"){
         return(
-            <div className={["flex items-center justify-between gap-4 rounded-lg border-2 p-3",
-            isinTeam ? " border-yellow-600" : "bg-gray-300/80 border-blue-950"].join(" ")}>
+            <div className="border border-white rounded-lg">
+            <div className={["flex items-center justify-between rounded-lg border-8 border-blue-950 p-3 text-black bg-gray-300/80",
+            isinTeam ? " border-yellow-600" : " border-blue-950"].join(" ")}>
 
-                <div>
-            <div className="flex items-center gap-3 min-w-0">
-                  <span className="text-sm text-muted-foreground w-12 dark:text-white">#{pokemon.id}</span>
-                  <span className="font-semibold capitalize truncate">{pokemon.name}</span>
-                  <span>{types}</span>
-                  {showDetailButton && (       
-                        <NavLink to={`/pokemon/${data.id}`} className="text-yellow-600 underline">Check Detail</NavLink>
-                    )}
+            <div className="flex flex-row gap-4 text-left">
+                <div className="flex items-center justify-center">
+                    {artwork && <img src={artwork} alt={data.name} className="aspect-square w-14 object-contain"/>}
                 </div>
-                <div className="flex items-center gap-3 min-w-0">
-                
-                <span>Base Stat Total: {baseStatTotal}</span>
-            </div>
+                <div>
+                    <div className="flex items-center gap-3 min-w-0">
+                    <span className="text-sm w-12 text-black">#{pokemon.id}</span>
+                    <span className="font-semibold capitalize truncate">{pokemon.name}</span>
+                    <span>{types}</span>
+                    
+                    </div>
+                    <div className="flex items-center gap-3 min-w-0">
+                        <span>Base Stat Total: {baseStatTotal}</span>
+                        {showDetailButton && (       
+                            <NavLink to={`/pokemon/${data.id}`} className="text-yellow-600 dark:text-yellow-100 underline">Check Details</NavLink>
+                        )}
+                    </div>
+                </div>
+            
             </div>
 
                 <div className="flex items-center gap-3 shrink-0">
@@ -95,12 +102,13 @@ export default function CardDisplay({id=1, pokemon, selected=false, onTeamToggle
                     className={
                       isinTeam
                         ? "rounded-md bg-yellow-600 px-3 py-1 text-sm font-medium text-white"
-                        : "rounded-md border px-3 py-1 text-sm font-medium"
+                        : "rounded-md border px-3 py-1 text-sm font-medium bg-blue-950 text-white"
                     }
                   >
-                    {isinTeam ? "In Team" : "Add"}
+                    {isinTeam ? "In Team" : "+Team"}
                   </button>
                 </div>
+              </div>
               </div>
         );
     }
@@ -125,7 +133,7 @@ export default function CardDisplay({id=1, pokemon, selected=false, onTeamToggle
                 <h2>{baseStatTotal}</h2>
             </div>
             {showDetailButton && (       
-                <NavLink to={`/pokemon/${data.id}`} className="text-yellow-600 font-bold underline">Details</NavLink>
+                <NavLink to={`/pokemon/${data.id}`} className="text-yellow-700 font-bold underline">Check Details</NavLink>
             )}
             {showTeamButton && (
                 <Button type="button" 

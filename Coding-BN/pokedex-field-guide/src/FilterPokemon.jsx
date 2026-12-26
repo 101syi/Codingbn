@@ -83,15 +83,15 @@ return () => { ignore = true; };
                         aria-pressed={viewMode === "grid"}
                         onClick={() => onViewChange("grid")}
                         variant="ghost"
-                        className={viewMode==="grid" ? 'bg-black text-white hover:bg-red-500/50 dark:bg-white dark:text-black'
-                            :'hover:bg-red-500/50'}>Grid View</Button>
+                        className={viewMode==="grid" ? 'bg-black text-white hover:bg-yellow-600/50 dark:bg-white dark:text-black'
+                            :'hover:bg-yellow-500/50'}>Grid View</Button>
                     <Button
                         type="button" 
                         aria-pressed={viewMode === "list"}
                         onClick={() => onViewChange("list")}
                         variant="ghost"
-                        className={viewMode==="list" ? 'bg-black text-white hover:bg-red-500/50 dark:bg-white dark:text-black'
-                            :'hover:bg-red-500/50'}>List View</Button>
+                        className={viewMode==="list" ? 'bg-black text-white hover:bg-yellow-600/50 dark:bg-white dark:text-black'
+                            :'hover:bg-yellow-500/50'}>List View</Button>
                 </div>                
             </div>
        </section>
