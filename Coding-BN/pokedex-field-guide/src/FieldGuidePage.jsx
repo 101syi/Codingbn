@@ -53,7 +53,7 @@ export default function FieldGuidePage({ teamIds = [], toggleMember = () => {} }
     <main>
       <Header />
       
-      <section title='Pokemon List'>
+      <section title='Pokemon List' className='mt-15 '>
            {loading ? (
             "Loading..."
             ) : error ? (

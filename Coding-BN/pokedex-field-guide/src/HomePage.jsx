@@ -122,6 +122,7 @@ export default function HomePage() {
     <main>
       <Header />
       
+      <div className='mt-20'>
       <FilterPokemon 
       inputSearch={inputSearch} onSearchChange={value =>{setInputSearch(value); setPage(0)}} 
       selectType={selectType} onTypeChange={value =>{setSelectType(value); setPage(0)}}
@@ -142,38 +143,16 @@ export default function HomePage() {
             "No Pokemon"
           ):(
           pageItems.map((pokemon) =>
-            viewMode === "list" ? (
-              <div
-                key={pokemon.id}
-                className="flex items-center justify-between gap-4 rounded-lg border p-3"
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <span className="text-sm text-muted-foreground w-12">#{pokemon.id}</span>
-                  <span className="font-semibold capitalize truncate">{pokemon.name}</span>
-                </div>
-
-                <div className="flex items-center gap-3 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => handleToggleMember(pokemon.id)}
-                    className={
-                      teamIds.includes(pokemon.id)
-                        ? "rounded-md bg-emerald-600 px-3 py-1 text-sm font-medium text-white"
-                        : "rounded-md border px-3 py-1 text-sm font-medium"
-                    }
-                  >
-                    {teamIds.includes(pokemon.id) ? "In Team" : "Add"}
-                  </button>
-                </div>
-              </div>
-            ) : (
               <CardDisplay 
                 key={pokemon.id} 
                 pokemon={pokemon} 
                 selected={teamIds.includes(pokemon.id)} 
                 onTeamToggle={handleToggleMember}
-                showTeamButton/>
-            )))}
+                showDetailButton
+                showTeamButton
+                viewMode={viewMode}/>
+            ))
+            }
             </section>
            <section>
 
@@ -202,7 +181,7 @@ export default function HomePage() {
       </nav>
        
       </section>
-
+            </div>
       <Footer />
     </main>
   )

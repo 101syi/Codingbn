@@ -91,6 +91,8 @@ export default function DetailPage() {
                 pokemon={data}
                 selected={teamIds.includes(data.id)}
                 onTeamToggle={handleToggleMember}
+                showDetailButton={false}
+                showTeamButton={true}
               />
               <div>
                 <Button>Previous Evolution</Button>

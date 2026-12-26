@@ -39,19 +39,20 @@ export default function FilterPokemon(
     }, []);
     
     return(
-       <section>
-            <div className='bg-black text-red-500 font-semibold'>Filter Section</div>
-            <div className='grid grid-cols-1'>
+        <div className='bg-gray-400 p-4 rounded-xl'>
+       <section className='rounded-xl bg-white dark:bg-black p-3'>
+            <div className='text-black dark:text-white font-bold text-xl'>Filter Pokemon Card</div>
+            <div className='grid grid-cols-2 gap-1'>
                 <input type="search" 
                     value={inputSearch} 
                     onChange={e => onSearchChange(e.target.value)} 
                     placeholder='Search Pokemon Name/ID'
-                    className='border border-black/50 rounded'/>
+                    className='h-8 bg-gray-100 dark:bg-gray-300 border border-black/30 dark:border-white/50 rounded text-black'/>
                 <div>
                     <select value={selectType}
                     onChange={e => onTypeChange(e.target.value)}
                     aria-label='Select Type'
-                    className='capitalize'>
+                    className='capitalize h-8 w-full bg-gray-100 dark:bg-gray-300 border border-black/30 dark:border-white/50 rounded text-black'>
                     <option value="">
                         {loading ? "Loading types..." : error ? "Types unavailable" : "All Types"}
                     </option>
@@ -65,7 +66,8 @@ export default function FilterPokemon(
                 
                 <select value={selectSort}
                     onChange={e => onSortChange(e.target.value)}
-                    aria-label='Select Sort'>
+                    aria-label='Select Sort'
+                    className='h-8 bg-gray-100 dark:bg-gray-300 border border-black/30 dark:border-white/50 rounded text-black'>
                     <option value="id">Sort: ID Number</option>
                     <option value="name">Sort: Name (A–Z)</option>
                 </select>
@@ -79,17 +81,18 @@ export default function FilterPokemon(
                         aria-pressed={viewMode === "grid"}
                         onClick={() => onViewChange("grid")}
                         variant="ghost"
-                        className={viewMode==="grid" ? 'bg-black text-white hover:bg-red-500/50'
+                        className={viewMode==="grid" ? 'bg-black text-white hover:bg-red-500/50 dark:bg-white dark:text-black'
                             :'hover:bg-red-500/50'}>Grid View</Button>
                     <Button
                         type="button" 
                         aria-pressed={viewMode === "list"}
                         onClick={() => onViewChange("list")}
                         variant="ghost"
-                        className={viewMode==="list" ? 'bg-black text-white hover:bg-red-500/50'
+                        className={viewMode==="list" ? 'bg-black text-white hover:bg-red-500/50 dark:bg-white dark:text-black'
                             :'hover:bg-red-500/50'}>List View</Button>
                 </div>                
             </div>
        </section>
+       </div>
     );
 }

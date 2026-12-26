@@ -8,7 +8,7 @@ import {Badge} from '../@/components/ui/badge';
 import {Skeleton} from '../@/components/ui/skeleton';
 import {Button} from '../@/components/ui/button';
 
-export default function CardDisplay({id=1, pokemon, selected=false, onTeamToggle, showTeamButton=true}){
+export default function CardDisplay({id=1, pokemon, selected=false, onTeamToggle, showDetailButton=true,showTeamButton=true, viewMode="grid"}){
     const resolvedId = pokemon?.id ?? id;
     const [data, setData] = useState(null);
     const [error, setError] = useState("");
@@ -54,7 +54,7 @@ export default function CardDisplay({id=1, pokemon, selected=false, onTeamToggle
     const types = data.types
         ?.map((t) => <Badge 
                         key={t.type.name} 
-                        className="capitalize bg-black/70 " >{t.type.name}</Badge>);
+                        className="capitalize bg-blue-950 text-white m-1" >{t.type.name}</Badge>);
     const baseStatTotal = data.stats?.reduce((sum, s) => sum + s.base_stat, 0);
 
     if (loading) {
@@ -68,19 +68,66 @@ export default function CardDisplay({id=1, pokemon, selected=false, onTeamToggle
     );
     }
 
+    if(viewMode == "list"){
+        return(
+            <div className={["flex items-center justify-between gap-4 rounded-lg border-2 p-3",
+            isinTeam ? " border-yellow-600" : "bg-gray-300/80 border-blue-950"].join(" ")}>
+
+                <div>
+            <div className="flex items-center gap-3 min-w-0">
+                  <span className="text-sm text-muted-foreground w-12 dark:text-white">#{pokemon.id}</span>
+                  <span className="font-semibold capitalize truncate">{pokemon.name}</span>
+                  <span>{types}</span>
+                  {showDetailButton && (       
+                        <NavLink to={`/pokemon/${data.id}`} className="text-yellow-600 underline">Details</NavLink>
+                    )}
+                </div>
+                <div className="flex items-center gap-3 min-w-0">
+                
+                <span>Base Stat Total: {baseStatTotal}</span>
+            </div>
+            </div>
+
+                <div className="flex items-center gap-3 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => handleTeamClick(pokemon.id)}
+                    className={
+                      isinTeam
+                        ? "rounded-md bg-yellow-600 px-3 py-1 text-sm font-medium text-white"
+                        : "rounded-md border px-3 py-1 text-sm font-medium"
+                    }
+                  >
+                    {isinTeam ? "In Team" : "Add"}
+                  </button>
+                </div>
+              </div>
+        );
+    }
+
     return(
-    <section className="border-2 border-white rounded-2xl p-4 bg-blue-950">
-        <Card className="rounded-2xl">
-            <p>#{data.id}</p>
-            <h2 className="capitalize">{data.name}</h2>
-            {artwork && <img src={artwork} alt={data.name} />}
-            <p>{types}</p>
-            <p>Base stat total:</p> <h2>{baseStatTotal}</h2>
-            <NavLink to={`/pokemon/${data.id}`} className="text-red-500 font-semibold underline">Details</NavLink>
+    <section className={["border-2 border-white rounded-2xl p-4", 
+        isinTeam ? "bg-yellow-600" : "bg-blue-950"].join(" ")}>
+        <Card className="rounded-2xl border-2 border-white dark:bg-gray-300/80 text-black">
+            <div className="grid grid-cols-3">
+                <p className="bg-blue-950/80 rounded-4xl text-white w-9 font-extrabold">#{data.id}</p>
+                <h2 className="capitalize col-span-2">{data.name}</h2>
+            </div>            
+            {artwork && <img src={artwork} alt={data.name}/>}
+            <div className="grid grid-cols-2">
+                <p>Type</p>                
+                <p>Base stat total:</p>
+                <p className="justify-center">{types}</p>
+                <h2>{baseStatTotal}</h2>
+            </div>
+            {showDetailButton && (       
+                <NavLink to={`/pokemon/${data.id}`} className="text-yellow-600 font-bold underline">Details</NavLink>
+            )}
             {showTeamButton && (
                 <Button type="button" 
                     aria-pressed={isinTeam}
-                    onClick={handleTeamClick}>
+                    onClick={handleTeamClick}
+                    className={[isinTeam ? "bg-yellow-600 text-white" : "bg-blue-950 text-white"].join(" ")}>
                 {isinTeam ? "In Team" : "+Team"}
                 </Button>
             )}
