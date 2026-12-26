@@ -4,17 +4,15 @@ import Header from './Header';
 import Footer from './Footer';
 import FilterPokemon from './FilterPokemon';
 import CardDisplay from './CardDisplay';
-import { fetchAllPokemon, fetchPokemonByType } from './pokemonAPI';
+import { fetchAllPokemon, fetchPokemon } from './pokemonAPI';
 import { filterPokemonList } from './filterPokemonList';
 import { readSavedTeam, toggleTeamMember } from "./pokemonLocalStore";
 
 export default function HomePage() {
   const [searchRoster, setSearchRoster] = useState([]);
+  const [searchRosterType, setSearchRosterType] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [typeIds, setTypeIds] = useState(null);
-  const [typeLoading, setTypeLoading] = useState(false);
-
   const [page, setPage] = useState(0);
   const [inputSearch, setInputSearch] = useState("");
   const [selectType, setSelectType] = useState("All Types");
@@ -23,73 +21,92 @@ export default function HomePage() {
 
   const [teamIds, setTeamIds] = useState(() => readSavedTeam().teamIds);
   
-  const displayCard = 288;
   const PAGE_SIZE = 12;
+
+  const pokemonCache = {}; 
+
+async function hydrateRosterTypes(roster, onProgress) {
+  const list = Array.isArray(roster) ? roster : [];
+  const hydrated = [];
+  const BATCH_SIZE = 16; // polite concurrency for PokéAPI
+
+  for (let i = 0; i < list.length; i += BATCH_SIZE) {
+    const chunk = list.slice(i, i + BATCH_SIZE);
+
+    const resolvedChunk = await Promise.all(
+      chunk.map(async (entry) => {
+        const id = entry.id;
+        if (pokemonCache[id]) {
+          return pokemonCache[id];
+        }
+        try {
+          const full = await fetchPokemon(id);
+          pokemonCache[id] = full;
+          return full;
+        } catch {
+          return entry; 
+        }
+      })
+    );
+
+    for (let j = 0; j < resolvedChunk.length; j += 1) {
+      hydrated.push(resolvedChunk[j]);
+    }
+
+    if (onProgress) {
+      onProgress(hydrated.slice());
+    }
+  }
+
+  return hydrated;
+}
   
   useEffect(() => {
-    let ignore = false;
+  let ignore = false;
 
-    async function loadDetails() {
-        setLoading(true);
-        setError("");
+  async function loadRosterAndTypes() {
+    setLoading(true);
+    setError("");
 
-        try {
-            const pokemonList = await fetchAllPokemon(displayCard);
-            if (ignore) return;
+    try {
+      const baseList = await fetchAllPokemon();
+      if (ignore) return;
 
-            setSearchRoster(pokemonList);
-            // console.log("count", searchRoster.length, "sample:", pokemonList.url[0]);
-            // console.log("keys:", pokemonList.url[0] ? Object.keys(pokemonList.url[0]) : []);
-        } catch (err){
-            console.error("HomePage fetch error:", err);
-            if (!ignore) setError("Could not load Pokémon details.");
-        }finally {
-            if (!ignore) setLoading(false);
-        }
-    }
-    loadDetails();
-    return () => { ignore = true; };
-  }, []);
+      setSearchRoster(baseList);
+      setLoading(false);
 
-  useEffect(() => {
-    if (!selectType || selectType === 'All Types') {
-      setTypeIds(null);
-      setTypeLoading(false);
-      return;
-    }
-
-    let ignore = false;
-
-    async function loadTypeIds() {
-      setTypeLoading(true);
-      setError('');
-
-      try {
-        const ids = await fetchPokemonByType(selectType);
-        if (!ignore) setTypeIds(ids);
-      } catch (err) {
-        console.error('HomePage type fetch error:', err);
+      const hydrated = await hydrateRosterTypes(baseList, (partial) => {
         if (!ignore) {
-          setTypeIds(new Set());
-          setError('Could not load Pokémon for that type.');
+
+          const byId = {};
+          for (let i = 0; i < partial.length; i += 1) {
+            byId[partial[i].id] = partial[i];
+          }
+          setSearchRoster((prev) =>
+            prev.map((item) => byId[item.id] || item)
+          );
         }
-      } finally {
-        if (!ignore) setTypeLoading(false);
+      });
+
+      if (!ignore) {
+        setSearchRoster(hydrated);
+      }
+    } catch (err) {
+      console.error("HomePage fetch error:", err);
+      if (!ignore) {
+        setError("Could not load Pokémon details.");
+        setLoading(false);
       }
     }
+  }
 
-    loadTypeIds();
-    return () => {
-      ignore = true;
-    };
-  }, [selectType]);
+  loadRosterAndTypes();
+  return () => {
+    ignore = true;
+  };
+}, []);
 
-  const filterType =
-  typeIds instanceof Set
-    ? searchRoster.filter((pokemon) => typeIds.has(pokemon.id))
-    : searchRoster;
-
-  const filterRoster = filterPokemonList(filterType, inputSearch, "All Types", selectSort);
+  const filterRoster = filterPokemonList(searchRoster, inputSearch, selectType, selectSort);
   const totalItems = filterRoster.length;
   const totalPages = Math.max(1, Math.ceil(totalItems / PAGE_SIZE));
   const safePage = Math.min(page, totalPages - 1);
@@ -115,8 +132,23 @@ export default function HomePage() {
     setPage(clamped);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
+  function getPokemonTypeNames(pokemon) {
+  const rawTypes = Array.isArray(pokemon?.types) ? pokemon.types : [];
+  const names = [];
 
-   const isBusy = loading || typeLoading;
+  for (let i = 0; i < rawTypes.length; i += 1) {
+    const entry = rawTypes[i];
+    const name =
+      typeof entry === "string" ? entry : entry?.type?.name;
+    if (name) {
+      names.push(name.toLowerCase());
+    }
+  }
+
+  return names;
+}
+
+   const isBusy = loading;
 
   return (
     <main>
@@ -131,6 +163,30 @@ export default function HomePage() {
       viewMode={viewMode} onViewChange={setViewMode}/>
 
       <p>Card Match {totalItems} of {searchRoster.length}</p>
+
+      <nav aria-label="Pagination" className="flex items-center justify-between gap-4">
+        <button
+          type="button"
+          disabled={page === 0}
+          onClick={() => goToPage(page - 1)}
+          className="rounded-md border px-4 py-2 text-xl font-medium disabled:opacity-50 dark:text-white"
+        >
+          {`<`}
+        </button>
+
+        <span className="text-sm text-muted-foreground dark:text-white">
+          Page {page + 1} of {totalPages} ({start + 1}–{Math.min(start + PAGE_SIZE, totalItems)} of {totalItems})
+        </span>
+
+        <button
+          type="button"
+          disabled={page >= totalPages - 1}
+          onClick={() => goToPage(page + 1)}
+          className="rounded-md border px-4 py-2 text-xl font-medium disabled:opacity-50 dark:text-white"
+        >
+          {`>`}
+        </button>
+      </nav>
 
       <section title='Pokemon List' 
         className={ viewMode === "list"? "flex flex-col gap-4"
@@ -156,29 +212,7 @@ export default function HomePage() {
             </section>
            <section>
 
-          <nav aria-label="Pagination" className="flex items-center justify-between gap-4">
-        <button
-          type="button"
-          disabled={page === 0}
-          onClick={() => goToPage(page - 1)}
-          className="rounded-md border px-4 py-2 text-sm font-medium disabled:opacity-50"
-        >
-          Previous 12
-        </button>
-
-        <span className="text-sm text-muted-foreground">
-          Page {page + 1} of {totalPages} ({start + 1}–{Math.min(start + PAGE_SIZE, totalItems)} of {totalItems})
-        </span>
-
-        <button
-          type="button"
-          disabled={page >= totalPages - 1}
-          onClick={() => goToPage(page + 1)}
-          className="rounded-md border px-4 py-2 text-sm font-medium disabled:opacity-50"
-        >
-          Next 12
-        </button>
-      </nav>
+          
        
       </section>
             </div>

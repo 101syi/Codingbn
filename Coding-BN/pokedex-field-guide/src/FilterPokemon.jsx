@@ -26,7 +26,7 @@ export default function FilterPokemon(
 
                 setTypes(pokemonType);
 
-                console.log(`pokemon ${pokemonType.name}`);
+                console.log(`pokemon ${pokemonType}`);
             } catch (err) {
                 console.error("FilterPokemon type fetch error:", err);
                 if (!ignore) setError("Could not load Pokémon types.");
@@ -35,7 +35,7 @@ export default function FilterPokemon(
             }
         }
         loadTypes();
-        return () => { ignore = true; };
+return () => { ignore = true; };
     }, []);
     
     return(
@@ -68,8 +68,10 @@ export default function FilterPokemon(
                     onChange={e => onSortChange(e.target.value)}
                     aria-label='Select Sort'
                     className='h-8 bg-gray-100 dark:bg-gray-300 border border-black/30 dark:border-white/50 rounded text-black'>
-                    <option value="id">Sort: ID Number</option>
-                    <option value="name">Sort: Name (A–Z)</option>
+                    <option value="idMinMax">Sort: ID Number (Ascending)</option>
+                    <option value="idMaxMin">Sort: ID Number(Descending)</option>
+                    <option value="nameAZ">Sort: Name (A–Z)</option>
+                    <option value="nameZA">Sort: Name (Z-A)</option>
                 </select>
                 <Button 
                     type="button" 

@@ -3,7 +3,7 @@ Pokedex by Masyitah Azamain
 -----------------------------------------------
 
 What the app does:
--Display & filter 488 pokemon, that can be filter by name/index/type of pokemon.
+-Display & filter 288 pokemon, that can be filter by name/index/type of pokemon.
 -Check pokemon details
 -Create a team of 6 pokemon
 -The app can also be viewed iin dark/light mode

@@ -11,7 +11,6 @@ export default function FieldGuidePage({ teamIds = [], toggleMember = () => {} }
   const [error, setError] = useState("");
   const [page, setPage] = useState(0);
   
-  const displayCard = 144;
   const PAGE_SIZE = 12;
 
   const totalItems = searchRoster.length;
@@ -27,7 +26,7 @@ export default function FieldGuidePage({ teamIds = [], toggleMember = () => {} }
         setError("");
 
         try {
-            const pokemonList = await fetchAllPokemon(displayCard);
+            const pokemonList = await fetchAllPokemon();
             if (ignore) return;
 
             setSearchRoster(pokemonList);
@@ -69,12 +68,12 @@ export default function FieldGuidePage({ teamIds = [], toggleMember = () => {} }
           type="button"
           disabled={page === 0}
           onClick={() => goToPage(page - 1)}
-          className="rounded-md border px-4 py-2 text-sm font-medium disabled:opacity-50"
+          className="rounded-md border px-4 py-2 text-xl font-medium disabled:opacity-50 dark:text-white"
         >
-          Previous 12
+          {`<`}
         </button>
 
-        <span className="text-sm text-muted-foreground">
+        <span className="text-sm text-muted-foreground dark:text-white">
           Page {page + 1} of {totalPages} ({start + 1}–{Math.min(start + PAGE_SIZE, totalItems)} of {totalItems})
         </span>
 
@@ -82,9 +81,9 @@ export default function FieldGuidePage({ teamIds = [], toggleMember = () => {} }
           type="button"
           disabled={page >= totalPages - 1}
           onClick={() => goToPage(page + 1)}
-          className="rounded-md border px-4 py-2 text-sm font-medium disabled:opacity-50"
+          className="rounded-md border px-4 py-2 text-xl font-medium disabled:opacity-50 dark:text-white"
         >
-          Next 12
+          {`>`}
         </button>
       </nav>
 
@@ -104,8 +103,6 @@ export default function FieldGuidePage({ teamIds = [], toggleMember = () => {} }
           }
          
       </section>
-       
-    
       
       <Footer />
     </main>
