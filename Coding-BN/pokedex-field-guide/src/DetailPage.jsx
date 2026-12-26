@@ -71,10 +71,11 @@ export default function DetailPage() {
       <Header />
       
       <section title='Pokemon Profile' className='mt-20'>
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between m-3">
           <NavLink to="/" className="text-sm font-medium underline">
-            Back to Roster
+            {`< Back to Roster`}
           </NavLink>
+          <h1 className="text-2xl font-bold dark:text-white">Detailed Information</h1>
         </div>
 
          {loading ? (
@@ -94,14 +95,14 @@ export default function DetailPage() {
                 showDetailButton={false}
                 showTeamButton={true}
               />
-              <div>
-                <Button>Previous Evolution</Button>
-                <Button>Next Evolution</Button>
+              <div className='m-3 grid grid-cols-2'>
+                <Button className="bg-blue-950 border border-white dark:text-white">{`< Previous Evolution`}</Button>
+                <Button className="bg-blue-950 border border-white dark:text-white">{`Next Evolution >`}</Button>
               </div>
             </div>
             
 
-            <div className="space-y-4 rounded-lg border p-5">
+            <div className="space-y-4 rounded-lg border-4 border-blue-950 p-5">
               <div>
                 <h1 className="text-2xl font-bold capitalize">
                   {data.name} <span className="text-muted-foreground">#{data.id}</span>

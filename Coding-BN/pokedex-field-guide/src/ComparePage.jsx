@@ -3,59 +3,34 @@ import { Button } from '../@/components/ui/button';
 import Header from './Header';
 import Footer from './Footer';
 import SlotSelectDisplay from './SlotSelectDisplay';
-import {readSavedTeam,
-  writeSavedTeam,
-  clearSavedTeam} from './pokemonLocalStore';
 
 const TEAM_SIZE = 2;
 
-function buildSlotsFromTeam({ teamIds = [] }, prevSlots = null) {
-  const next = Array(TEAM_SIZE).fill(null);
-  const remaining = [...teamIds];
-
-  if (Array.isArray(prevSlots)) {
-    prevSlots.forEach((id, idx) => {
-      if (id && remaining.includes(id)) {
-        next[idx] = id;
-        remaining.splice(remaining.indexOf(id), 1);
-      }
-    });
-  }
-
-  let cursor = 0;
-  for (const id of remaining) {
-    while (cursor < TEAM_SIZE && next[cursor] !== null) cursor += 1;
-    if (cursor < TEAM_SIZE) next[cursor] = id;
-  }
-  return { slots: next };
+function buildSlotsFromTeam() {
+  return Array(TEAM_SIZE).fill(null);
 }
 
 export default function ComparePage() {
-  const [teamState, setTeamState] = useState(() => readSavedTeam());
-  const [slots, setSlots] = useState(() => buildSlotsFromTeam(readSavedTeam()).slots);
+  const [slots, setSlots] = useState(() => buildSlotsFromTeam());
   const [resetKey, setResetKey] = useState(0);
 
-  function syncTeam(nextSlots) {
-    const teamIds = nextSlots.filter((id) => typeof id === "number");
-    const saved = writeSavedTeam({ teamIds });
-    setSlots(nextSlots);
-    setTeamState(saved);
-  }
+  const selectedIds = slots.filter((id) => id !== null);
+
   function handleSelectPokemon(slotIndex, pokemon) {
+    const id = pokemon?.id ?? pokemon;
+    if (!id) return;
     const alreadyUsed = slots.some((id, idx) => idx !== slotIndex && id === pokemon.id);
     if (alreadyUsed) return;
-    const nextSlots = slots.map((id, i) => (i === slotIndex ? pokemon.id : id));
-    syncTeam(nextSlots);
+    const nextSlots = slots.map((slotID, idx) => (idx === slotIndex ? id : slotID));
+    setSlots(nextSlots);
   }
   function handleRemoveSlot(slotIndex) {
-    const nextSlots = slots.map((id, i) => (i === slotIndex ? null : id));
-    syncTeam(nextSlots);
+    const nextSlots = slots.map((slotID, idx) => (idx === slotIndex ? null : slotID));
+    setSlots(nextSlots);
   }
   function resetTeamSlots(){
-    clearSavedTeam();
     const emptySlots = Array(TEAM_SIZE).fill(null);
     setSlots(emptySlots);
-    setTeamState({ teamIds: [] });
     setResetKey((k) => k + 1);
   }
 
@@ -76,7 +51,7 @@ export default function ComparePage() {
           slots={slots}
           rosterLimit={1000}
           preventDuplicates={true}
-          selectedIds={teamState.teamIds}
+          selectedIds={selectedIds}
           showCardTeamButton={false}
           onSelectPokemon={handleSelectPokemon}
           onRemoveSlot={handleRemoveSlot}

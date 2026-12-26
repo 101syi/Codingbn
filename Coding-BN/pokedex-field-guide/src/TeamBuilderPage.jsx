@@ -67,13 +67,16 @@ export default function TeamBuilderPage() {
 
       <section className="flex-1 p-4 max-w-5xl mx-auto w-full space-y-4 mt-20">
         <div className="flex items-center justify-between">
-          <h1 className="text-2xl font-bold">Pokemon Team Member</h1>
+          <h1 className="text-2xl font-bold dark:text-white">Pokemon Team Member</h1>
+          <div className='flex flex-col gap-2'>
+            <span className="text-sm text-muted-foreground">
+            {filledCount} / {TEAM_SIZE} slots filled
+          </span>
           <Button 
           type="button"
           onClick={resetTeamSlots}>Reset Team</Button>
-          <span className="text-sm text-muted-foreground">
-            {filledCount} / {TEAM_SIZE} slots filled
-          </span>
+          </div>
+          
         </div>
 
         <SlotSelectDisplay

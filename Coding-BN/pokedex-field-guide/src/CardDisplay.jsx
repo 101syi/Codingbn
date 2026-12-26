@@ -79,7 +79,7 @@ export default function CardDisplay({id=1, pokemon, selected=false, onTeamToggle
                   <span className="font-semibold capitalize truncate">{pokemon.name}</span>
                   <span>{types}</span>
                   {showDetailButton && (       
-                        <NavLink to={`/pokemon/${data.id}`} className="text-yellow-600 underline">Details</NavLink>
+                        <NavLink to={`/pokemon/${data.id}`} className="text-yellow-600 underline">Check Detail</NavLink>
                     )}
                 </div>
                 <div className="flex items-center gap-3 min-w-0">
