@@ -87,6 +87,20 @@ export default function SlotSelectDisplay({
             key={index}
             className="p-4 space-y-3 aspect-5/8 flex flex-col justify-between"
           >
+            <div className="grid grid-cols-2 gap-2 pt-2">
+              <Button type="button" onClick={() => openSlot(index)}>
+                {member ? "Change" : "Add"}
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                disabled={!member && !isPicking}
+                onClick={() => handleRemove(index)}
+              >
+                Remove
+              </Button>
+            </div>
+
             {isPicking ? (
               <div className="flex flex-col h-full gap-2 min-h-0">
                 <div className="flex items-center gap-2">
@@ -153,19 +167,7 @@ export default function SlotSelectDisplay({
               </div>
             )}
 
-            <div className="grid grid-cols-2 gap-2 pt-2">
-              <Button type="button" onClick={() => openSlot(index)}>
-                {member ? "Change" : "Add"}
-              </Button>
-              <Button
-                type="button"
-                variant="outline"
-                disabled={!member && !isPicking}
-                onClick={() => handleRemove(index)}
-              >
-                Remove
-              </Button>
-            </div>
+            
           </Card>
         );
       })}
