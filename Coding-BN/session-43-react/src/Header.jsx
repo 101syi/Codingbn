@@ -22,7 +22,6 @@ export default function Header() {
                     Roster Help
                 </button>
             </div>
-            
            
         </header>
     );

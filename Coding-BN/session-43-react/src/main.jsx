@@ -11,6 +11,7 @@
 
 
 import { createRoot } from "react-dom/client";
+import './index.css'
 import Root from "../App.js";
 
 createRoot(document.querySelector("#root")).render(<Root />);
