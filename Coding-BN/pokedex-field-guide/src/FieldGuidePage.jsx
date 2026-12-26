@@ -88,7 +88,7 @@ export default function FieldGuidePage({ teamIds = [], toggleMember = () => {} }
         </button>
       </nav>
 
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 auto-rows-fr">
         {pageItems.map((pokemon) => (
           <CardDisplay
             key={pokemon.id}

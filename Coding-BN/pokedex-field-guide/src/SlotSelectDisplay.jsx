@@ -85,7 +85,7 @@ export default function SlotSelectDisplay({
         return (
           <Card
             key={index}
-            className="p-4 space-y-3 aspect-3/4 flex flex-col justify-between"
+            className="p-4 space-y-3 aspect-5/8 flex flex-col justify-between"
           >
             {isPicking ? (
               <div className="flex flex-col h-full gap-2 min-h-0">

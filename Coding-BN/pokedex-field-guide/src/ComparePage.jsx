@@ -63,7 +63,7 @@ export default function ComparePage() {
     <main className="min-h-screen flex flex-col">
       <Header />
 
-      <section className="flex-1 p-4 max-w-5xl mx-auto w-full space-y-4">
+      <section className="flex-1 p-4 max-w-5xl mx-auto w-full space-y-4 mt-20">
         <div className="flex items-center justify-between">
           <h1 className="text-2xl font-bold">Compare Pokemon</h1>
           <Button 

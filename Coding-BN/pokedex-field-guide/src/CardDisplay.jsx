@@ -108,12 +108,16 @@ export default function CardDisplay({id=1, pokemon, selected=false, onTeamToggle
     return(
     <section className={["border-2 border-white rounded-2xl p-4", 
         isinTeam ? "bg-yellow-600" : "bg-blue-950"].join(" ")}>
-        <Card className="rounded-2xl border-2 border-white dark:bg-gray-300/80 text-black">
+        <Card className="rounded-2xl border-2 border-white dark:bg-gray-300/80 text-black
+            w-full h-full overflow-hidden">
             <div className="grid grid-cols-3">
                 <p className="bg-blue-950/80 rounded-4xl text-white w-9 font-extrabold">#{data.id}</p>
                 <h2 className="capitalize col-span-2">{data.name}</h2>
             </div>            
-            {artwork && <img src={artwork} alt={data.name}/>}
+            <div className="flex items-center justify-center">
+                {artwork && <img src={artwork} alt={data.name} className="aspect-square w-3/5 object-contain"/>}
+            </div>
+            
             <div className="grid grid-cols-2">
                 <p>Type</p>                
                 <p>Base stat total:</p>

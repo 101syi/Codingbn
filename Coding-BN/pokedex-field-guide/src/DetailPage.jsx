@@ -70,7 +70,7 @@ export default function DetailPage() {
     <main>
       <Header />
       
-      <section title='Pokemon Profile'>
+      <section title='Pokemon Profile' className='mt-20'>
         <div className="flex items-center justify-between">
           <NavLink to="/" className="text-sm font-medium underline">
             Back to Roster
@@ -109,7 +109,7 @@ export default function DetailPage() {
               </div>
               <div>
                 <h2 className="font-semibold">Description</h2>
-                <p className="capitalize">{types.join(", ") || "None"}</p>
+                <p className="capitalize">-</p>
               </div>
 
               <div className='grid grid-cols-2'>

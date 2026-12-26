@@ -8,7 +8,7 @@ export default function NotFoundPage(){
     return(
         <main>
             <Header />
-            <section>
+            <section className='mt-20'>
                 <div>
                     <h1>Page Not Found</h1>
                 </div>
