@@ -117,7 +117,7 @@ export default function CardDisplay({id=1, pokemon, selected=false, onTeamToggle
     <section className={["border-2 border-white rounded-2xl p-4", 
         isinTeam ? "bg-yellow-600" : "bg-blue-950"].join(" ")}>
         <Card className="rounded-2xl border-2 border-white dark:bg-gray-300/80 text-black
-            w-full h-full overflow-hidden">
+            w-full h-full overflow-hidden aspect-3/4.25">
             <div className="grid grid-cols-3">
                 <p className="bg-blue-950/80 rounded-2xl text-white w-17 font-extrabold">#{data.id}</p>
                 <h2 className="capitalize col-span-2">{data.name}</h2>

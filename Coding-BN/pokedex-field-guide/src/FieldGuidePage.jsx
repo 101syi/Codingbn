@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-
 import Header from './Header';
 import Footer from './Footer';
 import CardDisplay from './CardDisplay';
 import { fetchAllPokemon } from './pokemonAPI';
+import { Button } from '../@/components/ui/button';
+import { NavLink } from "react-router-dom";
 
 export default function FieldGuidePage({ teamIds = [], toggleMember = () => {} }) {
   const [searchRoster, setSearchRoster] = useState([]);
@@ -62,7 +63,11 @@ export default function FieldGuidePage({ teamIds = [], toggleMember = () => {} }
             ):(
         <>
         
-
+          <h1 className="text-2xl font-bold dark:text-white">Complete Pokemon Guide</h1>
+          <Button className="bg-black dark:bg-white">
+              <NavLink to={`/`} className="text-white dark:text-black font-bold">Filter Pokemon</NavLink>
+          </Button>
+          
       <nav aria-label="Pagination" className="flex items-center justify-between gap-4">
         <button
           type="button"

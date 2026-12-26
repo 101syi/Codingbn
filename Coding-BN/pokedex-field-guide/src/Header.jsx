@@ -22,7 +22,7 @@ export default function Header(){
     }
     return(
         <article id="header" className="grid grid-cols-4 bg-black text-white 
-            h-auto w-full fixed none rounded-lg rounded-tl-none top-0 left-0">
+            h-auto w-full fixed none rounded-lg rounded-tl-none top-0 left-0 z-10">
         <div className="text-white text-4xl font-bold my-2">
             <NavLink to="/" className={linkClass}>
                 Pokedex

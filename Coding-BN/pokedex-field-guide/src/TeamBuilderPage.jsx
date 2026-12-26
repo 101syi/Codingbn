@@ -65,7 +65,7 @@ export default function TeamBuilderPage() {
     <main className="min-h-screen flex flex-col">
       <Header />
 
-      <section className="flex-1 p-4 max-w-5xl mx-auto w-full space-y-4 mt-20">
+      <section className="flex-1 p-4 max-w-5xl mx-auto w-full space-y-4 mt-20 ">
         <div className="flex items-center justify-between">
           <h1 className="text-2xl font-bold dark:text-white">Pokemon Team Member</h1>
           <div className='flex flex-col gap-2'>
@@ -78,7 +78,6 @@ export default function TeamBuilderPage() {
           </div>
           
         </div>
-
         <SlotSelectDisplay
           key={resetKey}
           slots={slots}
@@ -88,7 +87,7 @@ export default function TeamBuilderPage() {
           showCardTeamButton={false}
           onSelectPokemon={handleSelectPokemon}
           onRemoveSlot={handleRemoveSlot}
-        />        
+        />      
       </section>
 
       <Footer />

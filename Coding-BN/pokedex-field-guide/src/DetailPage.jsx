@@ -99,6 +99,16 @@ export default function DetailPage() {
                 <Button className="bg-blue-950 border border-white dark:text-white">{`< Previous Evolution`}</Button>
                 <Button className="bg-blue-950 border border-white dark:text-white">{`Next Evolution >`}</Button>
               </div>
+              <div className='scale-50'>
+                <CardDisplay
+                    key={data.id}
+                    pokemon={data}
+                    selected={teamIds.includes(data.id)}
+                    onTeamToggle={handleToggleMember}
+                    showDetailButton={false}
+                    showTeamButton={true}
+                  />
+              </div>
             </div>
             
 

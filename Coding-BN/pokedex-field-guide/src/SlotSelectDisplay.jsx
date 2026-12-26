@@ -10,7 +10,7 @@ export default function SlotSelectDisplay({
   rosterLimit,
   onSelectPokemon, onRemoveSlot,
   preventDuplicates = false,
-  gridClassName = "grid grid-cols-1 sm:grid-cols-2 gap-4",
+  gridClassName = "grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4",
   slotLabelPrefix = "Slot",
   showCardTeamButton = false,
   selectedIds = [], onCardTeamToggle,
@@ -85,7 +85,7 @@ export default function SlotSelectDisplay({
         return (
           <Card
             key={index}
-            className="p-4 space-y-3 aspect-5/8 flex flex-col justify-between"
+            className="p-4 space-y-3 aspect-3/5 flex flex-col justify-between"
           >
             <div className="grid grid-cols-2 gap-2 pt-2">
               <Button type="button" onClick={() => openSlot(index)}>
